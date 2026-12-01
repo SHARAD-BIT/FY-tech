@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOLECRAFT — shop.js
+   FRZE — shop.js
    Product listing: search, faceted filters (gender, category, brand, price,
    size, colour), sorting, active-filter chips, URL sync and mobile drawer.
    ========================================================================== */
@@ -79,7 +79,7 @@
     const sneakerKeys = Catalog.categoriesInGroup("sneakers").map((c) => c.key);
     const onlySneakers = state.categories.size && [...state.categories].every((c) => sneakerKeys.includes(c)) && state.categories.size === sneakerKeys.length;
     let title = "All footwear";
-    let intro = "Sneakers, canvas classics and easy everyday pairs from established brands — sized in UK, priced in INR.";
+    let intro = "Sneakers, canvas shoes, loafers and slides from ₹499 to ₹1,999 — sized in UK, prices include GST.";
     if (state.q) {
       title = `Results for “${state.q}”`;
       intro = "Refine your search with the filters, or try a brand, style or colour.";
@@ -88,10 +88,10 @@
       intro = `Every style available in ${g[0] === "men" ? "men's" : "women's"} sizing — including unisex pairs.`;
     } else if (onlySneakers) {
       title = "Sneakers";
-      intro = "Court classics, canvas icons and running-inspired lifestyle pairs.";
+      intro = "Court sneakers, canvas low-tops and high-tops for every day.";
     } else if (state.sort === "newest" && !hasActiveFilters()) {
       title = "New arrivals";
-      intro = "The latest pairs added to the edit, newest first.";
+      intro = "The latest pairs added to the FRZE range, newest first.";
     } else if (state.brands.size === 1) {
       title = [...state.brands][0];
       intro = `Every ${[...state.brands][0]} style we currently stock.`;
@@ -145,10 +145,14 @@
           <legend class="filter-group__title">Category</legend>
           <div class="filter-options">${checkboxGroup("categories", categories)}</div>
         </fieldset>
-        <fieldset class="filter-group">
+        ${
+          Catalog.brands.length > 1
+            ? `<fieldset class="filter-group">
           <legend class="filter-group__title">Brand</legend>
           <div class="filter-options">${checkboxGroup("brands", brands)}</div>
-        </fieldset>
+        </fieldset>`
+            : ""
+        }
         <fieldset class="filter-group">
           <legend class="filter-group__title">Price</legend>
           <div class="range" data-range>
@@ -328,6 +332,10 @@
     (chipsEl.querySelector("button") || searchEl).focus();
   });
 
+  if (!Catalog.all.some((p) => Catalog.discount(p) > 0)) {
+    const opt = sortEl.querySelector('option[value="discount"]');
+    if (opt) opt.remove();
+  }
   sortEl.value = state.sort;
   if (sortEl.value !== state.sort) state.sort = sortEl.value = "featured";
   sortEl.addEventListener("change", () => {

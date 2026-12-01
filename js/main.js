@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOLECRAFT — main.js
+   FRZE — main.js
    Shared UI shell and components used on every page:
    header / footer / mobile menu / search, product cards, wishlist buttons,
    toasts, drawers, form validation, newsletter & contact forms, accordions,
@@ -225,7 +225,7 @@ const SC = (() => {
             <div data-search-idle>
               <span class="eyebrow">Popular searches</span>
               <div class="search-panel__suggest">
-                ${["Air Force 1", "Converse", "White sneakers", "Gazelle", "Vans", "Crocs"]
+                ${["White sneakers", "Canvas", "High top", "Slip-on", "Oxford", "Slides"]
                   .map((s) => `<a class="chip" href="shop.html?q=${encodeURIComponent(s)}">${s}</a>`)
                   .join("")}
               </div>
@@ -248,7 +248,7 @@ const SC = (() => {
           <div class="footer__grid">
             <div class="footer__brand">
               <a class="logo" href="index.html" aria-label="${cfg.name} — home">${logoMark()}<span class="logo__word">${cfg.name}</span></a>
-              <p>A focused edit of sneakers and everyday shoes from established brands — clear UK sizing, honest product details and straightforward policies.</p>
+              <p>Everyday sneakers, canvas shoes, loafers and slides from ₹499 to ₹1,999 — clear UK sizing, honest product details and straightforward policies. ${cfg.name} is a brand of ${escapeHtml(cfg.legalName)}.</p>
               <div class="social" aria-label="Social media">
                 <a href="${s.instagram}" target="_blank" rel="noopener" aria-label="${cfg.name} on Instagram (opens in a new tab)">${icon("instagram")}</a>
                 <a href="${s.facebook}" target="_blank" rel="noopener" aria-label="${cfg.name} on Facebook (opens in a new tab)">${icon("facebook")}</a>
@@ -263,7 +263,8 @@ const SC = (() => {
                 <li><a href="shop.html?gender=men">Men</a></li>
                 <li><a href="shop.html?gender=women">Women</a></li>
                 <li><a href="shop.html?type=sneakers">Sneakers</a></li>
-                <li><a href="shop.html?category=casual-comfort">Casual &amp; comfort</a></li>
+                <li><a href="shop.html?category=loafers-formal">Loafers &amp; formal</a></li>
+                <li><a href="shop.html?category=slides-slippers">Slides &amp; slippers</a></li>
                 <li><a href="shop.html?sort=newest">New arrivals</a></li>
               </ul>
             </nav>
@@ -299,7 +300,7 @@ const SC = (() => {
           <div class="footer__bottom">
             <div>
               <p>© ${year} ${escapeHtml(cfg.legalName)}. All prices in INR, inclusive of GST.</p>
-              <p style="margin-top:4px">Brand names and trademarks belong to their respective owners. ${cfg.name} is an independent retailer and is not affiliated with or endorsed by the brands it stocks.</p>
+              <p style="margin-top:4px">${cfg.name} is a brand owned and operated by ${escapeHtml(cfg.legalName)}.</p>
             </div>
             <ul class="footer__legal-links" role="list">
               <li><a href="privacy-policy.html">Privacy</a></li>
@@ -468,7 +469,7 @@ const SC = (() => {
       }
       const found = Catalog.search(q);
       if (!found.length) {
-        results.innerHTML = `<p class="muted" style="margin-top:8px">No products match “${escapeHtml(q)}”. Try a brand (e.g. “Nike”), a style (“high top”) or a colour (“black”).</p>`;
+        results.innerHTML = `<p class="muted" style="margin-top:8px">No products match “${escapeHtml(q)}”. Try a style (“high top”), a colour (“black”) or a material (“canvas”).</p>`;
         return;
       }
       results.innerHTML = `
@@ -1048,7 +1049,7 @@ const SC = (() => {
      ------------------------------------------------------------------ */
   function initHome() {
     const best = $("#bestsellers-grid");
-    if (best) best.innerHTML = Catalog.all.filter((p) => p.bestseller).slice(0, 8).map((p) => productCard(p)).join("");
+    if (best) best.innerHTML = Catalog.all.filter((p) => p.featured).slice(0, 8).map((p) => productCard(p)).join("");
 
     const rail = $("#new-arrivals-rail");
     if (rail) {
@@ -1065,19 +1066,22 @@ const SC = (() => {
       el.textContent = plural(n, "style", "styles");
     });
 
-    const brands = $("#brand-list");
-    if (brands) {
-      brands.innerHTML = Catalog.brands.map((b) => `<li><a href="shop.html?brand=${encodeURIComponent(b)}">${escapeHtml(b)}</a></li>`).join("");
-    }
+    // Prices shown in static copy (e.g. the hero tag) always come from the catalogue.
+    $$("[data-price-of]").forEach((el) => {
+      const p = Catalog.get(el.dataset.priceOf);
+      if (p) el.textContent = formatPrice(p.price);
+    });
 
     addJsonLd({
       "@context": "https://schema.org",
       "@type": "OnlineStore",
       name: cfg.name,
+      url: cfg.siteUrl,
       description: cfg.description,
       email: cfg.contact.email,
       currenciesAccepted: "INR",
       areaServed: "IN",
+      parentOrganization: { "@type": "Organization", name: cfg.legalName, url: cfg.siteUrl },
     });
   }
 

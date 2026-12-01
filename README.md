@@ -1,154 +1,110 @@
-# SOLECRAFT — static footwear storefront
+# FRZE — online footwear store (a brand of FY Technologies)
 
-A complete, responsive e-commerce storefront for an Indian multi-brand footwear retailer, built with **plain HTML5, CSS3 and vanilla JavaScript**. There are no frameworks, build steps or dependencies.
+A complete, responsive e-commerce storefront for **FRZE**, a footwear brand owned and operated by **FY Technologies**, built with **plain HTML5, CSS3 and vanilla JavaScript**. There are no frameworks, build steps or dependencies. It is set up to be hosted at **https://fytechnologies.online/**.
 
-## Run it
+## Run it locally
 
-- **Quickest:** open `index.html` in a browser. Everything works over `file://`.
-- **Recommended (closer to production):** serve the folder with any static server, for example
-  `python -m http.server 8000`, then visit <http://localhost:8000>.
+- Open `index.html` in a browser (everything works over `file://`), or
+- serve the folder: `python -m http.server 8000`, then visit <http://localhost:8000>.
 
-Deploy by uploading the folder as-is to any static host (Netlify, Vercel, GitHub Pages, S3, shared hosting).
+## Deploy to fytechnologies.online
 
-## What's included
+The site is a folder of static files, so any static host works. Upload the **whole folder**, keeping its structure:
 
-| Page | File | Highlights |
-|---|---|---|
-| Home | `index.html` | Hero, brand strip, category tiles, best sellers, brand story, new-arrivals rail, features, newsletter |
-| Shop | `shop.html` | Search, filters (gender, category, brand, price range, UK size, colour) with live counts, sorting, filter chips, shareable URLs, mobile filter drawer |
-| Product | `product.html?id=<slug>` | Gallery (thumbnails / swipe), colour & **required** size selection, quantity, add to bag, wishlist, delivery estimate, specs, care, size guide, related products, Product JSON-LD |
-| Bag | `cart.html` | Change colour/size/qty, remove, move to wishlist, free-shipping progress, totals |
-| Checkout | `checkout.html` | Contact + address validation (Indian mobile, PIN code, PIN↔state check), payment method UI, COD rules, live summary |
-| Wishlist / Account | `wishlist.html`, `account.html` | Saved styles; honest "accounts not available yet" page |
-| About / Contact / FAQ | `about.html`, `contact.html`, `faq.html` | Contact form validation, FAQ accordion with FAQPage JSON-LD |
-| Policies | `shipping-policy.html`, `return-policy.html`, `privacy-policy.html`, `terms-and-conditions.html` | Written for an Indian e-commerce business |
-| 404 | `404.html` | Point your host's "not found" page at this file |
+| Option | Steps |
+|---|---|
+| **Netlify** (free, easiest) | Drag the folder onto app.netlify.com/drop → *Domain settings* → add `fytechnologies.online` → add the DNS records Netlify shows you at your domain registrar. HTTPS is issued automatically. |
+| **GitHub Pages** | Push the folder to a repository → *Settings → Pages* → deploy from the main branch → set the custom domain → add the DNS records GitHub lists. |
+| **cPanel / shared hosting** | Upload the folder's contents to `public_html` and point the domain's nameservers or A record at the hosting. Make sure HTTPS (SSL) is enabled. |
 
-```
-css/style.css        tokens, base, layout, header/footer, page sections (mobile-first)
-css/components.css   buttons, forms, cards, swatches, sizes, toasts, drawers, dialogs, accordion, states
-css/responsive.css   min-width breakpoints: 400 / 640 / 700 / 900 / 1100 / 1360
-js/config.js         ← store details, shipping/COD/returns rules, endpoints (edit this first)
-js/products.js       catalogue data + Catalog helpers (search, filter, sort, images)
-js/cart.js           Cart & Wishlist stores (localStorage) + bag page
-js/main.js           header/footer/menu/search, product cards, toasts, validation, forms, home/FAQ/etc.
-js/shop.js · js/product.js · js/checkout.js   page controllers
-assets/fonts/        Manrope (SIL Open Font License), self-hosted
-assets/images/       products/ and lifestyle/ photos in -sm (480px) and -lg (1000px) sizes
-```
+Then point your host's "not found" page at `404.html`. Canonical links, Open Graph URLs, `sitemap.xml` and `robots.txt` already use `https://fytechnologies.online/`. If the domain changes, update `siteUrl` in `js/config.js` and rerun a find-and-replace on that URL.
 
-The header and footer are rendered from `js/main.js`, so navigation and contact details are edited in one place.
+## Before applying for Razorpay (or any payment gateway)
 
-## Before launch: checklist
+Gateways review the website against your KYC documents. The site already has everything they typically look for: Contact, About, Terms & Conditions, Privacy Policy, Return/Refund & Cancellation Policy, Shipping Policy, clear INR pricing, and the legal entity named in the footer and policies. **You must still:**
 
-1. **Business details (`js/config.js`).** The email, phone, address, legal name and Grievance Officer values are **placeholders**. Replace them with your verified details. Policy pages read these values at runtime; their in-page fallback text (shown only without JavaScript) should be updated to match.
-2. **Social links** in `config.js` currently point to each platform's home page.
-3. **Payments.** Connect a gateway (see below). Until then, checkout validates everything, then clearly tells the customer that no order was placed and nothing was charged.
-4. **Forms.** Set `newsletterEndpoint` / `contactEndpoint` in `config.js` to a form service or your API. Until then, the newsletter says it hasn't saved the email, and the contact form offers to open the message in the visitor's email app.
-5. **Prices & stock.** Re-check prices against the sources below, and replace the sample `soldOut` size data with real inventory.
-6. **Product imagery.** Replace with authorised imagery from your distributor or brand partners where available (see Images).
-7. **Legal review.** Have the privacy policy and terms reviewed by a legal adviser, and add your GSTIN and registered address.
-8. **SEO.** After choosing a domain, make `og:image` URLs absolute, add `<link rel="canonical">` tags, and add a `sitemap.xml` and `robots.txt`.
+1. **Use your real business details** in `js/config.js`: the exact legal name as on your PAN/GST/incorporation documents (e.g. "FY Technologies Private Limited" if it's a company), support email, phone number, registered address, and Grievance Officer name and email. The current email/phone/address values are **placeholders**. Update the matching fallback text in the HTML pages too (search for `[Building`, `00000` and `fytechnologies.online`).
+2. **Make sure the email works.** `support@fytechnologies.online` must be a real mailbox (the domain registrar's email add-on or any email host).
+3. **Show your real products.** The 11 products in `js/products.js` are a starter range with logo-free stock photos. Replace the photos, materials and sizes with the actual pairs you sell (see below). Payment gateways may reject sites whose products don't match the business.
+4. **Deploy on HTTPS** at the domain you list on the application.
 
 ## Configuration (`js/config.js`)
 
-Shipping, COD and returns rules live here and drive the cart, checkout, product pages, announcement bar and policy pages together:
+One file drives the header, footer, contact page, cart, checkout, product pages, announcement bar and policy pages:
 
-- free shipping at **₹2,999**, otherwise **₹99**
+- brand `FRZE`, legal entity `FY Technologies`, site URL
+- free shipping at **₹999**, otherwise **₹79**
 - dispatch in **1–2** business days, delivery in **3–7** (remote areas **7–12**)
-- COD fee **₹49**, available up to **₹10,000**
-- **7-day** returns and exchanges, refunds in **5–7** business days
+- COD fee **₹49**, available up to **₹5,000**
+- **7-day** returns and size exchanges, refunds in **5–7** business days
+- `payments.enabled` (see "Connecting payments")
 
 ## Product catalogue (`js/products.js`)
 
-15 real models from Nike, adidas Originals, New Balance, Converse, Vans and Crocs, priced from ₹2,159 to ₹10,796.
+11 FRZE products (12 colourways), priced **₹499 to ₹1,999**, in four categories: Sneakers, Canvas & High-Tops, Loafers & Formal, and Slides & Slippers.
 
-- `price` is the selling price. `originalPrice` is the Indian **MRP** and is set only when selling below it; the discount % is calculated from these two.
-- **Sources (researched 1 Dec 2026):** nike.in (Nike India's official store, operated by Nykaa Fashion), adidas.co.in, converse.in, and established Indian retailers including Myntra, AJIO, Nykaa, Superkicks, VegNonVeg and Flipkart. Some retailer prices came from search snapshots rather than live pages, so **verify before launch**.
-- Vans has no official India web store, so Vans prices come from retailers.
-- Colourway names for the Vans Authentic (Mustard) and adidas Gazelle Indoor (Scarlet/Light Blue/Gum) describe the photographed pairs; confirm them against your supplier's SKUs.
-- No ratings or "popularity" data are shown, because there's no genuine basis for them yet. "Best sellers" is a curated flag (`bestseller: true`); drive it from sales data once you have it.
+- `price` is the selling price, inclusive of GST. `originalPrice` is intentionally empty. Only set it if a product was genuinely sold at that higher price; showing an invented MRP to fake a discount is misleading and can breach consumer-protection rules.
+- Materials, features and care notes describe what's typical at this price point. **Edit them to match your actual products.** Stock and sold-out sizes are sample data.
+- **Adding a product:** add an object to `PRODUCTS` with a unique `id` and `slug`, and one entry in `colors` per colourway. Each colourway needs images listed as `"products/<name>-1"` etc., with matching `<name>-1-sm.jpg` (480×600) and `<name>-1-lg.jpg` (1000×1250) files in `assets/images/products/` (4:5 ratio). Add the product URL to `sitemap.xml`.
 
-**Adding a product:** add an object to `PRODUCTS` with a unique `id` and `slug`, and one entry in `colors` per colourway. Each colourway needs `images: ["products/<name>-1", …]`, with matching `<name>-1-sm.jpg` (480×600) and `<name>-1-lg.jpg` (1000×1250) files in `assets/images/products/`. Product images use a 4:5 ratio.
+## Images
 
-## Images & licensing
-
-All photographs come from **Pexels** and are used under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use with no attribution required. Each product photo was chosen because it shows the actual model it's listed under. Some "detail" images are tighter crops of the same photo.
-
-Photos may show brand logos. Showing the products you sell is normally acceptable, but replace them with authorised product imagery when you can. The site states that SOLECRAFT is an independent retailer, not affiliated with or endorsed by the brands.
-
-If an image fails to load, a neutral placeholder is shown instead of a broken-image icon.
+All photos are from **Pexels** under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use. Each one was checked so that no other brand's logo or name is visible. They are **stand-ins until you photograph your own products**. Replace them file by file, keeping the same names. If an image fails to load, a neutral placeholder is shown.
 
 <details>
-<summary>Image credits (45 files)</summary>
+<summary>Image sources</summary>
 
-| Image | Source |
+| Image(s) | Source |
 |---|---|
-| `lifestyle/about-wall` | [pexels.com/photo/2908975](https://www.pexels.com/photo/2908975/) |
-| `lifestyle/cat-casual` | [pexels.com/photo/3225720](https://www.pexels.com/photo/3225720/) |
-| `lifestyle/cat-essentials` | [pexels.com/photo/7193625](https://www.pexels.com/photo/7193625/) |
-| `lifestyle/cat-men` | [pexels.com/photo/11429535](https://www.pexels.com/photo/11429535/) |
-| `lifestyle/cat-women` | [pexels.com/photo/4154627](https://www.pexels.com/photo/4154627/) |
-| `lifestyle/hero` | [pexels.com/photo/27008322](https://www.pexels.com/photo/27008322/) |
-| `lifestyle/story` | [pexels.com/photo/3601098](https://www.pexels.com/photo/3601098/) |
-| `lifestyle/street-bw` | [pexels.com/photo/186533](https://www.pexels.com/photo/186533/) |
-| `lifestyle/women-studio` | [pexels.com/photo/6773219](https://www.pexels.com/photo/6773219/) |
-| `lifestyle/women-wall` | [pexels.com/photo/8003524](https://www.pexels.com/photo/8003524/) |
-| `products/af1-black-1` | [pexels.com/photo/4328466](https://www.pexels.com/photo/4328466/) |
-| `products/af1-white-1` | [pexels.com/photo/10726876](https://www.pexels.com/photo/10726876/) |
-| `products/af1-white-2` | [pexels.com/photo/12611630](https://www.pexels.com/photo/12611630/) |
-| `products/af1-white-3` | [pexels.com/photo/12628400](https://www.pexels.com/photo/12628400/) |
-| `products/am90-white-1` | [pexels.com/photo/9660924](https://www.pexels.com/photo/9660924/) |
-| `products/am90-white-2` | [pexels.com/photo/9660927](https://www.pexels.com/photo/9660927/) |
-| `products/am90-white-3` | [pexels.com/photo/5196004](https://www.pexels.com/photo/5196004/) |
-| `products/authentic-mustard-1`, `-2` | [pexels.com/photo/1598508](https://www.pexels.com/photo/1598508/) |
-| `products/chuck-hi-black-1` | [pexels.com/photo/7900619](https://www.pexels.com/photo/7900619/) |
-| `products/chuck-hi-black-2` | [pexels.com/photo/3225720](https://www.pexels.com/photo/3225720/) |
-| `products/chuck-hi-black-3` | [pexels.com/photo/12068694](https://www.pexels.com/photo/12068694/) |
-| `products/chuck-hi-white-1` | [pexels.com/photo/298866](https://www.pexels.com/photo/298866/) |
-| `products/chuck-hi-white-2` | [pexels.com/photo/1477538](https://www.pexels.com/photo/1477538/) |
-| `products/chuck-ox-black-1` | [pexels.com/photo/2530912](https://www.pexels.com/photo/2530912/) |
-| `products/chuck-ox-black-2` | [pexels.com/photo/267229](https://www.pexels.com/photo/267229/) |
-| `products/crocs-bayaband-black-1` | [pexels.com/photo/17711928](https://www.pexels.com/photo/17711928/) |
-| `products/crocs-classic-navy-1` | [pexels.com/photo/1689612](https://www.pexels.com/photo/1689612/) |
-| `products/crocs-classic-pink-1` | [pexels.com/photo/18188538](https://www.pexels.com/photo/18188538/) |
-| `products/dunk-panda-1` | [pexels.com/photo/11737178](https://www.pexels.com/photo/11737178/) |
-| `products/dunk-panda-2` | [pexels.com/photo/11429535](https://www.pexels.com/photo/11429535/) |
-| `products/gazelle-black-1` | [pexels.com/photo/812871](https://www.pexels.com/photo/812871/) |
-| `products/gazelle-black-2` | [pexels.com/photo/812875](https://www.pexels.com/photo/812875/) |
-| `products/gazelle-indoor-red-1`, `-2` | [pexels.com/photo/20082767](https://www.pexels.com/photo/20082767/) |
-| `products/nb574-grey-1` | [pexels.com/photo/12607446](https://www.pexels.com/photo/12607446/) |
-| `products/nb574-grey-2` | [pexels.com/photo/3214701](https://www.pexels.com/photo/3214701/) |
-| `products/oldskool-black-1` | [pexels.com/photo/593163](https://www.pexels.com/photo/593163/) |
-| `products/oldskool-black-2` | [pexels.com/photo/772286](https://www.pexels.com/photo/772286/) |
-| `products/sk8hi-black-1`, `-2` | [pexels.com/photo/14279562](https://www.pexels.com/photo/14279562/) |
-| `products/slipon-checker-1`, `-2` | [pexels.com/photo/3399991](https://www.pexels.com/photo/3399991/) |
-| `products/stansmith-white-1`, `-2` | [pexels.com/photo/3281608](https://www.pexels.com/photo/3281608/) |
+| `products/retro-red-*`, `lifestyle/hero` | [pexels.com/photo/31688982](https://www.pexels.com/photo/31688982/) |
+| `products/minimal-offwhite-1` | [pexels.com/photo/7193625](https://www.pexels.com/photo/7193625/) |
+| `products/minimal-offwhite-2`, `lifestyle/about-minimal` | [pexels.com/photo/7193634](https://www.pexels.com/photo/7193634/) |
+| `products/canvaslow-white-*`, `lifestyle/cat-essentials`, `lifestyle/about-banner` | [pexels.com/photo/267326](https://www.pexels.com/photo/267326/) |
+| `products/canvaslow-navy-*` | [pexels.com/photo/1447257](https://www.pexels.com/photo/1447257/) |
+| `products/canvashigh-black-*`, `lifestyle/cat-men` | [pexels.com/photo/7857494](https://www.pexels.com/photo/7857494/) |
+| `products/streethigh-cream-*`, `lifestyle/cat-women`, `lifestyle/about-flatlay` | [pexels.com/photo/31078822](https://www.pexels.com/photo/31078822/) |
+| `products/slipon-olive-1`, `lifestyle/cat-casual` | [pexels.com/photo/9003700](https://www.pexels.com/photo/9003700/) |
+| `products/oxford-tan-*`, `lifestyle/story` | [pexels.com/photo/298863](https://www.pexels.com/photo/298863/) |
+| `products/slides-pink-*` | [pexels.com/photo/1444417](https://www.pexels.com/photo/1444417/) |
+| `products/slippers-oat-*`, `lifestyle/about-comfort` | [pexels.com/photo/7671671](https://www.pexels.com/photo/7671671/) |
+| `products/slippers-charcoal-*` | [pexels.com/photo/1272328](https://www.pexels.com/photo/1272328/) |
+| `products/flipflop-zebra-*` | [pexels.com/photo/4996772](https://www.pexels.com/photo/4996772/) |
 
-`og-image.jpg` is composed from the hero photo. `favicon.svg` is the SOLECRAFT mark.
+`og-image.jpg` (social preview) is composed from the hero photo. `favicon.svg` is the FRZE mark.
 </details>
 
-## Connecting payments
+## Connecting payments (Razorpay)
 
-**Never** collect card numbers, CVV, UPI PINs or OTPs on this site. With an Indian gateway such as Razorpay, Cashfree or PayU:
+**Never** collect card numbers, CVV, UPI PINs or OTPs on this site. After Razorpay approves your account:
 
-1. When the customer submits checkout, POST the order (line items, contact, address, payment method) to **your server**.
-2. Your server **re-prices the order from its own catalogue** (never trust browser prices), creates a gateway order, and returns its ID.
-3. Open the gateway's hosted or embedded checkout with that ID. The customer pays on the gateway's PCI-DSS-compliant form.
-4. Your server verifies the payment signature or webhook, marks the order paid, and sends the confirmation.
-5. Set `payments.enabled = true` (and `provider`) in `config.js`, and implement `startPayment()` in `js/checkout.js`. That is the single integration point. For COD, create the order on your server without a payment step.
+1. When the customer submits checkout, POST the order (line items, contact, address, payment method) to **your server**. This needs a small backend or serverless function; a static site alone can't hold your Razorpay secret key.
+2. Your server **re-prices the order from its own catalogue** (never trust browser prices), creates a Razorpay Order and returns its ID.
+3. Open Razorpay Checkout with that order ID and your **key ID** (never the key secret). The customer pays on Razorpay's form.
+4. Your server verifies the payment signature or webhook, marks the order paid and sends the confirmation.
+5. Set `payments.enabled = true` and `provider: "razorpay"` in `config.js`, and implement `startPayment()` in `js/checkout.js`. That's the single integration point.
 
-## Data & privacy notes
+Until then, checkout validates everything and then tells the customer plainly that no order was placed and nothing was charged.
 
-The cart, wishlist and opt-in saved checkout details are stored only in the visitor's `localStorage` (keys prefixed `solecraft_`). No cookies, analytics or third-party scripts are loaded. If you add any, update the privacy policy.
+## Forms
+
+Set `newsletterEndpoint` / `contactEndpoint` in `config.js` to a form service or your API. Until then, the newsletter says it hasn't saved the email, and the contact form opens the message in the visitor's email app.
+
+## Pages & structure
+
+`index.html` · `shop.html` · `product.html?id=<slug>` · `cart.html` · `checkout.html` · `wishlist.html` · `account.html` · `about.html` · `contact.html` · `faq.html` · `shipping-policy.html` · `return-policy.html` · `privacy-policy.html` · `terms-and-conditions.html` · `404.html`
+
+```
+css/style.css · components.css · responsive.css   design system, components, breakpoints
+js/config.js        business details & rules (edit first)
+js/products.js      catalogue + search/filter/sort helpers
+js/cart.js          cart & wishlist (localStorage, keys prefixed frze_) + bag page
+js/main.js          header/footer/menu/search, product cards, toasts, forms, home/FAQ
+js/shop.js · product.js · checkout.js   page controllers
+```
 
 ## Quality checks performed
 
-Tested in Chrome with automated scripts at 390px, 820px and 1440px widths, over both `http://` and `file://`:
+Tested in Chrome at 390px and 1440px, over both a local server and `file://`:
 
-- **Every page:** no console errors, failed requests, broken images, duplicate IDs, horizontal overflow, missing alt text or unlabelled controls. All 53 internal links resolve.
-- **76 functional checks** covering quick add, swatches, wishlist, search, newsletter, sorting, every filter type, URL sync, empty states, required size validation, sold-out sizes, colour/gallery sync, accordions, size guide, cart quantity/size/remove and persistence across reloads, checkout validation (including the PIN↔state mismatch), shipping and COD fee maths, the COD limit, the honest checkout result, contact form fallback, FAQ deep links, the mobile menu, the filter drawer and the sticky mobile add-to-bag bar.
-
-Accessibility: semantic landmarks, skip link, visible focus states, keyboard-operable menus, drawers, dialogs and galleries, focus trapping in overlays, `aria-live` feedback for toasts, form errors linked with `aria-describedby`, and `prefers-reduced-motion` support. Muted text colours were nudged darker (#6b6b6b) to meet WCAG AA contrast.
-
-Browser support: current versions of Chrome, Edge, Safari and Firefox. The CSS uses `:has()`, `aspect-ratio` and `<dialog>`.
+- **All 20 page variants:** no console errors, broken images, duplicate IDs, horizontal overflow, missing alt text or unlabelled controls. All internal links resolve.
+- **52 functional checks:** branding (FRZE / FY Technologies, canonical URLs), all prices within ₹499–₹1,999 with no invented discounts, quick add, sold-out sizes, swatches, wishlist, search, filters, sorting, required size selection, cart edits and persistence, the free-shipping/COD/fee maths (₹499 + ₹79 + ₹49 = ₹627), the COD limit, the PIN↔state check, the honest checkout result, contact form fallback, FAQ deep links, and the mobile menu, filter drawer and sticky add-to-bag bar.

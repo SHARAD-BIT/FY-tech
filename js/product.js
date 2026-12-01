@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOLECRAFT — product.js
+   FRZE — product.js
    Product detail page: gallery, colour & size selection (size is required),
    quantity, add to bag, wishlist, delivery estimate, specifications,
    size guide, related products and Product structured data.
@@ -54,7 +54,10 @@
     set('meta[name="description"]', "content", desc);
     set('meta[property="og:title"]', "content", `${title} | ${cfg.name}`);
     set('meta[property="og:description"]', "content", desc);
-    set('meta[property="og:image"]', "content", Catalog.img(state.color.images[0], "lg"));
+    const pageUrl = `${cfg.siteUrl}product.html?id=${encodeURIComponent(product.slug)}`;
+    set('meta[property="og:image"]', "content", cfg.siteUrl + Catalog.img(state.color.images[0], "lg"));
+    set('meta[property="og:url"]', "content", pageUrl);
+    set('link[rel="canonical"]', "href", pageUrl);
   }
 
   function structuredData() {

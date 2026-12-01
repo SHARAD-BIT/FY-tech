@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOLECRAFT — cart.js
+   FRZE — cart.js
    Cart & wishlist state (persisted in localStorage, shared across pages and
    browser tabs) and the shopping-bag page controller.
    Events: "cart:change" and "wishlist:change" fire on document after updates.
@@ -42,7 +42,7 @@ const SafeStore = (() => {
 })();
 
 const Cart = (() => {
-  const KEY = "solecraft_cart_v1";
+  const KEY = "frze_cart_v1";
   const MAX = STORE_CONFIG.maxQtyPerItem;
 
   const lineKey = (id, color, size) => `${id}|${color}|${size}`;
@@ -182,7 +182,7 @@ const Cart = (() => {
 })();
 
 const Wishlist = (() => {
-  const KEY = "solecraft_wishlist_v1";
+  const KEY = "frze_wishlist_v1";
   const read = () => {
     const raw = SafeStore.get(KEY, []);
     return Array.isArray(raw) ? raw.filter((id) => Catalog.get(id)) : [];

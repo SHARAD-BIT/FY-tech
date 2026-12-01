@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOLECRAFT — base styles
+   FRZE — base styles
    Design tokens, reset, typography, layout primitives, site shell
    (header, footer) and page-level sections. Mobile-first: larger
    breakpoints live in responsive.css. Reusable UI lives in components.css.
@@ -1135,4 +1135,10 @@ h4 { font-size: var(--fs-base); letter-spacing: 0; }
   .hero__ctas .btn { flex: 0 0 auto; }
   .footer__brand { grid-column: auto; }
   .checkout-mobile-total { display: none; }
+}
+
+/* Long email addresses must wrap instead of widening the page on phones */
+.footer__contact a, .contact-card a { overflow-wrap: anywhere; }
+@media (max-width: 899px) {
+  .footer__grid > :last-child { grid-column: 1 / -1; }
 }

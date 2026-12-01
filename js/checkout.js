@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOLECRAFT — checkout.js
+   FRZE — checkout.js
    Checkout form: contact & shipping validation (Indian phone, PIN code and
    PIN-to-state check), payment-method selection, live order summary, and an
    honest result when no payment gateway is connected.
@@ -26,7 +26,7 @@
 
   const { $, $$, icon, escapeHtml, formatPrice, plural, validateForm, validateField, attachLiveValidation, setFieldState, normalisePhone, formatAddress } = SC;
   const cfg = STORE_CONFIG;
-  const DETAILS_KEY = "solecraft_checkout_details_v1";
+  const DETAILS_KEY = "frze_checkout_details_v1";
 
   const root = $("#checkout-root");
   const form = $("#checkout-form");

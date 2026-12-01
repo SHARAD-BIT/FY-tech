@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop All Footwear | SOLECRAFT</title>
+  <meta name="description" content="Browse sneakers, canvas classics and casual comfort shoes from Nike, adidas Originals, Converse, Vans, New Balance and Crocs. Filter by size, colour, price and category.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SOLECRAFT">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Shop All Footwear | SOLECRAFT">
+  <meta property="og:description" content="Sneakers and everyday shoes in UK sizes, priced in INR inclusive of GST.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-header-slot"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Shop</li>
+          </ol>
+        </nav>
+        <h1 id="shop-title">All footwear</h1>
+        <p id="shop-intro">Sneakers, canvas classics and easy everyday pairs from established brands — sized in UK, priced in INR.</p>
+      </div>
+    </section>
+
+    <div class="container shop-layout">
+      <aside class="drawer drawer--left shop-filters" id="shop-filters" aria-labelledby="filters-title" tabindex="-1">
+        <div class="drawer__head">
+          <h2 class="drawer__title" id="filters-title">Filters</h2>
+          <button class="icon-btn" type="button" data-drawer-close aria-label="Close filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="drawer__body" id="filters-body">
+          <div class="skeleton skeleton--line"></div>
+          <div class="skeleton skeleton--line short"></div>
+          <div class="skeleton skeleton--line"></div>
+        </div>
+        <div class="drawer__foot">
+          <button class="btn btn--outline" type="button" id="filters-clear">Clear all</button>
+          <button class="btn btn--primary" type="button" id="filters-apply">Show results</button>
+        </div>
+      </aside>
+
+      <section aria-labelledby="shop-title">
+        <form class="shop-search" id="shop-search" role="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="visually-hidden" for="shop-search-input">Search products</label>
+          <input class="input" type="search" id="shop-search-input" placeholder="Search by name, brand or colour" autocomplete="off">
+        </form>
+
+        <div class="shop-toolbar">
+          <p class="shop-toolbar__count" id="results-count" aria-live="polite">Loading styles…</p>
+          <div class="shop-toolbar__actions">
+            <button class="btn btn--outline btn--sm shop-filter-toggle" type="button" aria-expanded="false" aria-controls="shop-filters">Filters</button>
+            <label class="visually-hidden" for="sort">Sort products</label>
+            <select class="select" id="sort" style="min-height:38px;height:38px;width:auto;font-size:14px;font-weight:600">
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest discount</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="active-filters" id="active-filters" aria-label="Active filters"></div>
+
+        <div class="product-grid" id="product-grid" aria-busy="true">
+          <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line short"></div></div>
+          <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line short"></div></div>
+          <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line short"></div></div>
+          <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line short"></div></div>
+          <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line short"></div></div>
+          <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line short"></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="container" style="padding:16px">SOLECRAFT uses JavaScript for search, filters and the shopping bag. Please enable it to browse products.</p></noscript>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>

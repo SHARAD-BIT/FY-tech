@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist | SOLECRAFT</title>
+  <meta name="description" content="The styles you've saved at SOLECRAFT. Your wishlist is stored on this device.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SOLECRAFT">
+  <meta property="og:title" content="Wishlist | SOLECRAFT">
+  <meta property="og:description" content="Your saved styles.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="wishlist">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-header-slot"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" style="padding-block:var(--s-6)">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li aria-current="page">Wishlist</li></ol>
+        </nav>
+        <h1>Wishlist</h1>
+        <p>Saved on this device. Use quick add to choose a size and move a pair to your bag.</p>
+      </div>
+    </section>
+
+    <div class="container simple-page">
+      <div class="shop-toolbar" id="wishlist-head" hidden>
+        <p class="shop-toolbar__count" id="wishlist-count" aria-live="polite"></p>
+        <button class="btn btn--ghost small is-danger" type="button" id="wishlist-clear">Clear wishlist</button>
+      </div>
+      <div class="product-grid product-grid--4" id="wishlist-grid" hidden></div>
+      <div class="empty-state" id="wishlist-empty" hidden>
+        <span class="empty-state__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <h2>Your wishlist is empty</h2>
+        <p>Tap the heart on any product to save it here for later.</p>
+        <a class="btn btn--primary" href="shop.html">Explore the collection</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="container" style="padding:16px">Your wishlist is stored in your browser and needs JavaScript.</p></noscript>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

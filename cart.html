@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Bag | SOLECRAFT</title>
+  <meta name="description" content="Review the items in your SOLECRAFT shopping bag, change sizes or colours, and see shipping and totals before checkout.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SOLECRAFT">
+  <meta property="og:title" content="Your Bag | SOLECRAFT">
+  <meta property="og:description" content="Review your bag and check out.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-header-slot"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" style="padding-block:var(--s-6)">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li aria-current="page">Bag</li></ol>
+        </nav>
+        <h1>Your bag <span class="muted" id="cart-count" style="font-size:var(--fs-base);font-weight:600;letter-spacing:0"></span></h1>
+      </div>
+    </section>
+    <div class="container" id="cart-root">
+      <div class="cart-layout" aria-hidden="true">
+        <div><div class="skeleton" style="height:180px"></div><div class="skeleton" style="height:180px;margin-top:16px"></div></div>
+        <div class="skeleton" style="height:320px"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="container" style="padding:16px">Your bag is stored in your browser and needs JavaScript. Please enable it to continue.</p></noscript>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

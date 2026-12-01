@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | SOLECRAFT</title>
+  <meta name="description" content="Enter your contact and delivery details and choose a payment method to complete your SOLECRAFT order.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SOLECRAFT">
+  <meta property="og:title" content="Checkout | SOLECRAFT">
+  <meta property="og:description" content="Secure checkout for your SOLECRAFT order.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-header-slot"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" style="padding-block:var(--s-6)">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li><a href="cart.html">Bag</a></li><li aria-current="page">Checkout</li></ol>
+        </nav>
+        <h1>Checkout</h1>
+        <ol class="checkout-steps" role="list" aria-label="Checkout progress">
+          <li><span>1</span>Bag</li>
+          <li aria-current="step"><span>2</span>Details</li>
+          <li><span>3</span>Payment</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container" id="checkout-root">
+      <div class="checkout-layout">
+        <form id="checkout-form" novalidate>
+          <a class="checkout-mobile-total" id="checkout-mobile-total" href="#checkout-summary"></a>
+          <div id="checkout-errors" hidden style="margin-bottom:var(--s-5)"></div>
+
+          <section class="checkout-section" aria-labelledby="co-contact">
+            <div class="checkout-section__head"><span class="checkout-section__num" aria-hidden="true">1</span><h2 id="co-contact">Contact information</h2></div>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label class="field__label" for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="fullName" name="fullName" type="text" autocomplete="name" required data-validate="required name min:2" data-msg-required="Please enter your full name.">
+                <p class="field__error" id="fullName-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required data-validate="required email" data-msg-required="Please enter your email address.">
+                <p class="field__hint" id="email-hint">We'll send order updates here.</p>
+                <p class="field__error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="phone">Mobile number <span class="req" aria-hidden="true">*</span></label>
+                <div class="input-group">
+                  <span class="input-group__addon" aria-hidden="true">+91</span>
+                  <input class="input" id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="14" placeholder="98765 43210" required data-validate="required phone" data-msg-required="Please enter your mobile number.">
+                </div>
+                <p class="field__hint">For delivery updates from the courier.</p>
+                <p class="field__error" id="phone-error"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout-section" aria-labelledby="co-address">
+            <div class="checkout-section__head"><span class="checkout-section__num" aria-hidden="true">2</span><h2 id="co-address">Shipping address</h2></div>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label class="field__label" for="house">House / flat no., building <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="house" name="house" type="text" autocomplete="address-line1" required data-validate="required min:3 max:120" data-msg-required="Please enter your house or flat number and building.">
+                <p class="field__error" id="house-error"></p>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="street">Street / road <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="street" name="street" type="text" autocomplete="address-line2" required data-validate="required min:3 max:120" data-msg-required="Please enter your street or road.">
+                <p class="field__error" id="street-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="area">Area / locality <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="area" name="area" type="text" autocomplete="address-level3" required data-validate="required min:2 max:80" data-msg-required="Please enter your area or locality.">
+                <p class="field__error" id="area-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="landmark">Landmark <span class="optional">(optional)</span></label>
+                <input class="input" id="landmark" name="landmark" type="text" data-validate="max:80">
+                <p class="field__error" id="landmark-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="city">City / town <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="city" name="city" type="text" autocomplete="address-level2" required data-validate="required name" data-msg-required="Please enter your city or town." data-msg-name="Please enter a valid city name.">
+                <p class="field__error" id="city-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="state">State / UT <span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="state" name="state" autocomplete="address-level1" required data-validate="required" data-msg-required="Please select your state or union territory.">
+                  <option value="">Select state</option>
+                </select>
+                <p class="field__error" id="state-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="pin">PIN code <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="pin" name="pin" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="560001" required data-validate="required pin" data-msg-required="Please enter your 6-digit PIN code.">
+                <p class="field__error" id="pin-error"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout-section" aria-labelledby="co-payment">
+            <div class="checkout-section__head"><span class="checkout-section__num" aria-hidden="true">3</span><h2 id="co-payment">Payment method</h2></div>
+            <div class="option-cards" id="payment-options" role="radiogroup" aria-labelledby="co-payment" aria-describedby="payment-error">
+              <label class="option-card">
+                <input type="radio" name="payment" value="upi">
+                <span class="option-card__radio" aria-hidden="true"></span>
+                <span><span class="option-card__title">UPI</span><span class="option-card__desc">Pay with any UPI app on our payment partner's secure page.</span></span>
+                <span class="option-card__icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="payment" value="card">
+                <span class="option-card__radio" aria-hidden="true"></span>
+                <span><span class="option-card__title">Credit / debit card</span><span class="option-card__desc">Visa, Mastercard and RuPay — card details are entered on the payment partner's page, not here.</span></span>
+                <span class="option-card__icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="payment" value="netbanking">
+                <span class="option-card__radio" aria-hidden="true"></span>
+                <span><span class="option-card__title">Net banking</span><span class="option-card__desc">Choose your bank on the payment partner's page.</span></span>
+                <span class="option-card__icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="payment" value="cod">
+                <span class="option-card__radio" aria-hidden="true"></span>
+                <span><span class="option-card__title">Cash on Delivery</span><span class="option-card__desc">Pay in cash when your order arrives.</span></span>
+                <span class="option-card__icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+              </label>
+            </div>
+            <p class="field__error" id="payment-error" role="alert" style="margin-top:var(--s-3)"></p>
+            <div class="notice" style="margin-top:var(--s-4)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <p>We never ask for card numbers, CVV, UPI PIN or OTPs on this website. Online payments are completed on our payment partner's secure page.</p>
+            </div>
+          </section>
+
+          <div class="checkout-section" style="display:grid;gap:var(--s-3);border-bottom:0">
+            <label class="check">
+              <input type="checkbox" name="saveDetails">
+              <span class="check__box" aria-hidden="true"></span>
+              <span>Save my contact details and address on this device for next time</span>
+            </label>
+            <div class="field">
+              <label class="check">
+                <input type="checkbox" id="terms" name="terms" data-validate="required" data-msg-required="Please accept the Terms &amp; Conditions to continue.">
+                <span class="check__box" aria-hidden="true"></span>
+                <span>I agree to the <a href="terms-and-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></span>
+              </label>
+              <p class="field__error" id="terms-error"></p>
+            </div>
+            <button class="btn btn--primary btn--lg btn--block" id="place-order" type="submit" style="margin-top:var(--s-3)">Continue to payment</button>
+            <p class="form-note text-center">You'll review your order before anything is charged.</p>
+          </div>
+        </form>
+
+        <div id="checkout-summary"></div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="checkout-dialog" aria-labelledby="checkout-dialog-title">
+    <div class="dialog__head">
+      <h2 id="checkout-dialog-title">Order review</h2>
+      <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="dialog__body" id="checkout-dialog-body"></div>
+    <div class="dialog__foot">
+      <button class="btn btn--outline" type="button" data-dialog-close>Back to checkout</button>
+      <a class="btn btn--primary" id="checkout-dialog-mail" href="contact.html">Email this order to us</a>
+    </div>
+  </dialog>
+
+  <div id="site-footer"></div>
+  <noscript><p class="container" style="padding:16px">Checkout needs JavaScript. Please enable it to continue.</p></noscript>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</body>
+</html>

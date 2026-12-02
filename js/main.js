@@ -250,10 +250,10 @@ const SC = (() => {
               <a class="logo" href="index.html" aria-label="${cfg.name} — home">${logoMark()}<span class="logo__word">${cfg.name}</span></a>
               <p>Everyday sneakers, canvas shoes, loafers and slides from ₹499 to ₹1,999 — clear UK sizing, honest product details and straightforward policies. ${cfg.name} is a brand of ${escapeHtml(cfg.legalName)}.</p>
               <div class="social" aria-label="Social media">
-                <a href="${s.instagram}" target="_blank" rel="noopener" aria-label="${cfg.name} on Instagram (opens in a new tab)">${icon("instagram")}</a>
-                <a href="${s.facebook}" target="_blank" rel="noopener" aria-label="${cfg.name} on Facebook (opens in a new tab)">${icon("facebook")}</a>
-                <a href="${s.youtube}" target="_blank" rel="noopener" aria-label="${cfg.name} on YouTube (opens in a new tab)">${icon("youtube")}</a>
-                <a href="${s.x}" target="_blank" rel="noopener" aria-label="${cfg.name} on X (opens in a new tab)">${icon("x-social")}</a>
+                ${s.instagram ? `<a href="${escapeHtml(s.instagram)}" target="_blank" rel="noopener" aria-label="${cfg.name} on Instagram (opens in a new tab)">${icon("instagram")}</a>` : ""}
+                ${s.facebook ? `<a href="${escapeHtml(s.facebook)}" target="_blank" rel="noopener" aria-label="${cfg.name} on Facebook (opens in a new tab)">${icon("facebook")}</a>` : ""}
+                ${s.youtube ? `<a href="${escapeHtml(s.youtube)}" target="_blank" rel="noopener" aria-label="${cfg.name} on YouTube (opens in a new tab)">${icon("youtube")}</a>` : ""}
+                ${s.x ? `<a href="${escapeHtml(s.x)}" target="_blank" rel="noopener" aria-label="${cfg.name} on X (opens in a new tab)">${icon("x-social")}</a>` : ""}
               </div>
             </div>
             <nav aria-labelledby="ft-shop">
@@ -299,8 +299,8 @@ const SC = (() => {
           </div>
           <div class="footer__bottom">
             <div>
-              <p>© ${year} ${escapeHtml(cfg.legalName)}. All prices in INR, inclusive of GST.</p>
-              <p style="margin-top:4px">${cfg.name} is a brand owned and operated by ${escapeHtml(cfg.legalName)}.</p>
+              <p>© ${year} ${escapeHtml(cfg.legalName)}${cfg.gstin ? ` · GSTIN: ${escapeHtml(cfg.gstin)}` : ""}. All prices in INR, inclusive of GST.</p>
+              <p style="margin-top:4px">${cfg.name} is a brand owned and operated by ${escapeHtml(cfg.legalName)}, ${escapeHtml(formatAddress(c.address))}.</p>
             </div>
             <ul class="footer__legal-links" role="list">
               <li><a href="privacy-policy.html">Privacy</a></li>

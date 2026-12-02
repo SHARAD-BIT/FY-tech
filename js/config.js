@@ -1,14 +1,8 @@
 /* ==========================================================================
    FRZE — store configuration
    ---------------------------------------------------------------------------
-   Every business detail shown on the site is read from this file, so the
+   Business details shown on the site are read from this file, so the
    header, footer, contact page, checkout and policy pages stay consistent.
-
-   ⚠ BEFORE LAUNCH / RAZORPAY: the email, phone, address and Grievance
-   Officer below are PLACEHOLDERS. Replace them with FY Technologies' real,
-   verified details — payment gateways check that the website matches the
-   business on your KYC documents. Also update the matching fallback text in
-   the policy pages (only shown if JavaScript is off).
    ========================================================================== */
 
 const STORE_CONFIG = {
@@ -21,40 +15,40 @@ const STORE_CONFIG = {
   siteUrl: "https://fytechnologies.online/",
 
   /* Legal entity that owns and operates FRZE (shown in the footer and
-     policies). Use the exact name on your PAN / GST / incorporation
-     documents, e.g. "FY Technologies Private Limited" if it's a company. */
+     policies). Matches PAN / GST / bank KYC documents. */
   legalName: "FY Technologies",
+  gstin: "06NZUPK1327J1ZQ",
 
-  /* Customer support — PLACEHOLDERS, replace with real details. */
+  /* Customer support */
   contact: {
-    email: "support@fytechnologies.online",
-    phoneDisplay: "+91 00000 00000",
-    phoneHref: "+910000000000",
+    email: "fytechnologies01@gmail.com",
+    phoneDisplay: "+91 96679 56655",
+    phoneHref: "+919667956655",
     hours: "Mon–Sat, 10:00 AM – 6:00 PM IST",
     responseTime: "within 1 business day",
     address: {
-      line1: "[Building / Street]",
-      line2: "[Area / Locality]",
-      city: "Bengaluru",
-      state: "Karnataka",
-      pin: "560001",
+      line1: "MCF 134, East Chawla Colony",
+      line2: "Ballabgarh",
+      city: "Faridabad",
+      state: "Haryana",
+      pin: "121004",
       country: "India",
     },
   },
 
   /* Grievance Officer — required for Indian e-commerce entities under the
-     Consumer Protection (E-Commerce) Rules, 2020. PLACEHOLDER. */
+     Consumer Protection (E-Commerce) Rules, 2020. */
   grievanceOfficer: {
-    name: "[Grievance Officer name]",
-    email: "grievance@fytechnologies.online",
+    name: "Sharad",
+    email: "fytechnologies01@gmail.com",
   },
 
-  /* Social profiles — point these at your real accounts. */
+  /* Social profiles — only configured URLs are rendered in the footer. */
   social: {
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    youtube: "https://www.youtube.com/",
-    x: "https://x.com/",
+    instagram: "https://www.instagram.com/fy.technologies?knvt=b3A0a2IwNHppdWIw&utm_source=qr",
+    facebook: "",
+    youtube: "",
+    x: "",
   },
 
   currency: "INR",

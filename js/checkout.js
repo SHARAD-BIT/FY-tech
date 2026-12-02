@@ -32,6 +32,7 @@
   const form = $("#checkout-form");
   const summaryEl = $("#checkout-summary");
   const dialog = $("#checkout-dialog");
+  let orderCompleted = false;
 
   const STATES = [
     ["Andhra Pradesh", "5"], ["Arunachal Pradesh", "7"], ["Assam", "7"], ["Bihar", "8"], ["Chhattisgarh", "4"],
@@ -176,9 +177,164 @@
   }
 
   /* ---------- Payment integration point ---------- */
+  function loadRazorpaySdk() {
+    if (typeof window.Razorpay === "function") return Promise.resolve(window.Razorpay);
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[src*="checkout.razorpay.com/v1/checkout.js"]');
+      if (existing) {
+        existing.addEventListener("load", () => {
+          if (typeof window.Razorpay === "function") resolve(window.Razorpay);
+          else reject(new Error("Razorpay Checkout failed to initialise."));
+        }, { once: true });
+        existing.addEventListener("error", () => reject(new Error("Could not load Razorpay Checkout.")), { once: true });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      script.onload = () => {
+        if (typeof window.Razorpay === "function") resolve(window.Razorpay);
+        else reject(new Error("Razorpay Checkout failed to initialise."));
+      };
+      script.onerror = () => reject(new Error("Could not load Razorpay Checkout."));
+      document.head.appendChild(script);
+    });
+  }
+
+  async function postJson(url, payload) {
+    let response;
+    try {
+      response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      throw new Error("Could not reach the payment server. Please check your connection and try again.");
+    }
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok || body.status === "error") {
+      throw new Error(body?.error?.message || "The payment request could not be completed.");
+    }
+    return body;
+  }
+
+  function showPaidDialog(order, verification) {
+    orderCompleted = true;
+    Cart.clear();
+    const a = order.address;
+    const lines = order.items.map((i) => `• ${i.name} — ${i.color}, ${i.size} × ${i.qty} = ${formatPrice(i.price * i.qty)}`);
+    const mailBody = [
+      "Hello, my online payment has been completed for this order:",
+      "",
+      `Razorpay Order ID: ${verification.orderId}`,
+      `Razorpay Payment ID: ${verification.paymentId}`,
+      "",
+      ...lines,
+      "",
+      `Total paid: ${formatPrice(order.totals.total)} (${PAYMENT_LABELS[order.payment]})`,
+      "",
+      `Name: ${order.contact.name}`,
+      `Phone: ${order.contact.phone}`,
+      `Deliver to: ${formatAddress({ ...a, line2: [a.line2, a.landmark && `Near ${a.landmark}`].filter(Boolean).join(", ") })}`,
+    ].join("\n");
+    const mailto = `mailto:${cfg.contact.email}?subject=${encodeURIComponent(`Paid order ${verification.orderId} — ${order.contact.name}`)}&body=${encodeURIComponent(mailBody)}`;
+
+    $("#checkout-dialog-title").textContent = "Payment confirmed";
+    $("#checkout-dialog-body").innerHTML = `
+      <div class="notice notice--success" role="status">
+        ${icon("check")}
+        <div>
+          <strong>Payment received — thank you for your order!</strong>
+          <p>Your payment has been verified. Reference ID: <code>${escapeHtml(verification.paymentId)}</code></p>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Order summary</p>
+        <dl class="summary__rows" style="margin-top:var(--s-3)">
+          <div class="summary__row"><dt>Order ID</dt><dd><code>${escapeHtml(verification.orderId)}</code></dd></div>
+          <div class="summary__row"><dt>Deliver to</dt><dd>${escapeHtml(order.contact.name)}<br><span class="muted" style="font-weight:500">${escapeHtml(formatAddress(a))}</span></dd></div>
+          <div class="summary__row"><dt>Payment method</dt><dd>${PAYMENT_LABELS[order.payment]}</dd></div>
+          <div class="summary__row"><dt>Items</dt><dd>${plural(order.totals.count, "item", "items")}</dd></div>
+          <div class="summary__row summary__row--total"><dt>Amount paid</dt><dd>${formatPrice(order.totals.total)}</dd></div>
+        </dl>
+      </div>
+      <p class="small muted">You can also send a copy of these order details to our support team if needed.</p>`;
+    const mailBtn = $("#checkout-dialog-mail");
+    mailBtn.textContent = "Send order copy via email";
+    mailBtn.href = mailto;
+    const closeBtn = $("[data-dialog-close]:not(.icon-btn)", dialog);
+    if (closeBtn) closeBtn.textContent = "Continue shopping";
+    dialog.showModal();
+  }
+
   async function startPayment(order) {
-    // Implement with your provider's SDK after creating the order server-side.
-    throw new Error(`Payment provider "${cfg.payments.provider}" is not implemented yet.`);
+    if (order.payment === "cod") {
+      showResult(order);
+      return;
+    }
+    if (cfg.payments.provider !== "razorpay" || !cfg.payments.apiBaseUrl) {
+      throw new Error(`Payment provider "${cfg.payments.provider}" is not configured.`);
+    }
+
+    const baseUrl = cfg.payments.apiBaseUrl.replace(/\/+$/, "");
+    const orderData = await postJson(`${baseUrl}/razorpay/store/order`, {
+      items: order.items.map((i) => ({ id: i.id, color: i.color, size: i.size, qty: i.qty })),
+      contact: order.contact,
+      address: order.address,
+      paymentMethod: order.payment,
+    });
+
+    const RazorpayCtor = await loadRazorpaySdk();
+
+    await new Promise((resolve, reject) => {
+      let settled = false;
+      const rzp = new RazorpayCtor({
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency || "INR",
+        name: cfg.name,
+        description: `${cfg.name} Footwear Order`,
+        order_id: orderData.orderId,
+        prefill: orderData.prefill || {
+          name: order.contact.name,
+          email: order.contact.email,
+          contact: order.contact.phone.replace(/\s+/g, ""),
+        },
+        notes: { source: "fy_store" },
+        theme: { color: "#111111" },
+        handler: async (response) => {
+          if (settled) return;
+          settled = true;
+          try {
+            const verification = await postJson(`${baseUrl}/razorpay/store/verify`, {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            showPaidDialog(order, verification);
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            if (settled) return;
+            settled = true;
+            reject(new Error("Payment checkout was closed before completion. Your bag is still saved."));
+          },
+        },
+      });
+
+      rzp.on("payment.failed", (resp) => {
+        if (settled) return;
+        settled = true;
+        reject(new Error(resp?.error?.description || "Payment failed. Please try again or choose another method."));
+      });
+
+      rzp.open();
+    });
   }
 
   /* ---------- Submit ---------- */
@@ -218,12 +374,21 @@
     ].join("\n");
     const mailto = `mailto:${cfg.contact.email}?subject=${encodeURIComponent(`Order request — ${order.contact.name}`)}&body=${encodeURIComponent(mailBody)}`;
 
+    const isCod = cfg.payments.enabled && order.payment === "cod";
+    const noticeTitle = isCod
+      ? "Cash on Delivery — confirm your order by email."
+      : "Online checkout isn't live yet — no order has been placed.";
+    const noticeBody = isCod
+      ? "COD orders are confirmed directly by our team after checking availability at your PIN code. Your bag is saved on this device."
+      : "Payments aren't connected on this site, so you have not been charged and nothing has been reserved. Your bag is saved on this device.";
+
+    $("#checkout-dialog-title").textContent = isCod ? "Confirm COD order" : "Order review";
     $("#checkout-dialog-body").innerHTML = `
       <div class="notice notice--info" role="status">
         ${icon("info")}
         <div>
-          <strong>Online checkout isn't live yet — no order has been placed.</strong>
-          <p>Payments aren't connected on this site, so you have not been charged and nothing has been reserved. Your bag is saved on this device.</p>
+          <strong>${noticeTitle}</strong>
+          <p>${noticeBody}</p>
         </div>
       </div>
       <div>
@@ -236,7 +401,11 @@
         </dl>
       </div>
       <p class="small muted">Want this order? Email it to us and our team will reply with availability and payment options — the order details are filled in for you.</p>`;
-    $("#checkout-dialog-mail").href = mailto;
+    const mailBtn = $("#checkout-dialog-mail");
+    mailBtn.textContent = "Email this order to us";
+    mailBtn.href = mailto;
+    const closeBtn = $("[data-dialog-close]:not(.icon-btn)", dialog);
+    if (closeBtn) closeBtn.textContent = "Back to checkout";
     dialog.showModal();
   }
 
@@ -295,10 +464,16 @@
     validatePayment();
     renderSummary();
   });
-  $$("[data-dialog-close]", dialog).forEach((b) => b.addEventListener("click", () => dialog.close()));
+  $$("[data-dialog-close]", dialog).forEach((b) => b.addEventListener("click", () => {
+    dialog.close();
+    if (orderCompleted) location.href = "shop.html";
+  }));
+  dialog.addEventListener("close", () => {
+    if (orderCompleted) location.href = "shop.html";
+  });
   document.addEventListener("cart:change", () => {
-    if (!Cart.count()) location.reload();
-    else renderSummary();
+    if (!Cart.count() && !orderCompleted) location.reload();
+    else if (!orderCompleted) renderSummary();
   });
 
   loadDetails();

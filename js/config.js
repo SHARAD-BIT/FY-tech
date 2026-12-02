@@ -79,12 +79,11 @@ const STORE_CONFIG = {
 
   maxQtyPerItem: 5,
 
-  /* Payments: no gateway is connected in this static build. Checkout
-     validates the order and then explains that payment is not live.
-     See README.md → "Connecting payments" for the integration steps. */
+  /* Payments: Razorpay Checkout via backend API (no key secret in static code). */
   payments: {
-    enabled: false,
-    provider: null, // e.g. "razorpay" | "cashfree" | "payu" once integrated
+    enabled: true,
+    provider: "razorpay",
+    apiBaseUrl: "https://api.frzeapp.in/api",
   },
 
   /* Form endpoints: null = not connected (forms validate but don't submit). */
